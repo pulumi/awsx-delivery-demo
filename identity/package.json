@@ -10,7 +10,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck"
   },
   "dependencies": {
-    "@pulumi/aws": "7.53.0",
+    "@pulumi/aws": "7.55.0",
     "@pulumi/pulumi": "^3.275.0",
     "@pulumi/pulumiservice": "^1.7.0"
   },

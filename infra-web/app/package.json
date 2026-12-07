@@ -6,9 +6,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch index.js",
-    "start": "node index.js",
-    "deploy": "aws lambda-web deploy --name lambda-web-sse-dashboard --code . --timeout-seconds 900",
-    "deploy:global": "aws lambda-web deploy --name lambda-web-sse-dashboard --endpoint-name global --endpoint-type MultiRegion --regions us-east-1,eu-west-2 --code . --timeout-seconds 900"
+    "start": "node index.js"
   },
   "license": "MIT-0"
 }

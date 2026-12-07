@@ -14,7 +14,7 @@ export const deployment = {
   pipeline: {
     project: 'awsx-delivery-demo-pipeline',
     stack: 'dev',
-    repository: 'corymhall/awsx-delivery-demo',
+    repository: 'pulumi/awsx-delivery-demo',
     branch: 'main',
   },
 } as const;

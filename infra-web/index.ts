@@ -10,7 +10,6 @@ const defaultTags = {
   tags: {
     'delivery:app': pulumi.getProject(),
     'delivery:environment': pulumi.getStack(),
-    owner: 'chall',
   },
 };
 const provider = new aws.Provider('aws', { region, defaultTags });

@@ -6,7 +6,7 @@ Experimental source-based Pulumi package for this demo, separate from public AWS
 - Keep schema-compatible inputs and outputs and constructors shaped as `(name, args, opts?)`.
 - Use `awsx-delivery` resource tokens.
 - Keep `index.ts` CommonJS-compatible and unbundled for schema inference.
-- Declare Pulumi package dependencies in `PulumiPlugin.yaml`. Do not vendor generated SDKs.
+- Declare Pulumi package dependencies in `package.json` (consumers declare this source plugin in `Pulumi.yaml`). Do not vendor generated SDKs.
 - The Lambda in `functions/pulumi-api-hook` has separate dependencies, tests, and a bundled artifact.
 - Run `pulumi install` to generate package dependencies on a fresh checkout.
 - Run `npm run check` for formatting, lint, types, tests, Lambda build, and schema inference.

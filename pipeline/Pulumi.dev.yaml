@@ -3,4 +3,4 @@ environment:
 config:
   delivery:source:
     directory: pipeline
-    url: https://github.com/corymhall/awsx-delivery-demo
+    url: https://github.com/pulumi/awsx-delivery-demo

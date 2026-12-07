@@ -1,5 +1,5 @@
 {
-  "name": "@pulumi/awsx-next-private-api-hook",
+  "name": "@pulumi/awsx-delivery-api-hook",
   "private": true,
   "type": "module",
   "scripts": {

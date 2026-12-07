@@ -13,7 +13,6 @@ const ccapiProvider = new ccapi.Provider('aws-native', {
     tags: {
       'delivery:app': deployment.app.project,
       'delivery:environment': deployment.app.stack,
-      owner: 'chall',
     },
   },
 });
@@ -24,7 +23,6 @@ const provider = new aws.Provider('aws', {
     tags: {
       'delivery:app': deployment.app.project,
       'delivery:environment': deployment.app.stack,
-      owner: 'chall',
     },
   },
 });

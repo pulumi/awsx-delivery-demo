@@ -13,7 +13,7 @@ pulumi package add ../components/awsx-delivery
 From another repository with access to this repo, pin a commit:
 
 ```sh
-pulumi package add github.com/corymhall/awsx-delivery-demo.git/components/awsx-delivery@<commit>
+pulumi package add github.com/pulumi/awsx-delivery-demo.git/components/awsx-delivery@<commit>
 ```
 
 Use `@pulumi/pulumi` 3.275.0 or newer. Pipeline projects that import `@pulumi/delivery` also need that SDK.
@@ -83,6 +83,7 @@ new WebFunctionCanary('dashboard', {
 In the application stack, wire the function's revision into both endpoints:
 
 ```ts
+import * as pulumi from '@pulumi/pulumi';
 import * as awsx from '@pulumi/awsx';
 import { WebFunctionCanaryRouting } from '@pulumi/awsx-delivery';
 

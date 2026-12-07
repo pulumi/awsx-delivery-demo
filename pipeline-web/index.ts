@@ -21,6 +21,6 @@ new WebFunctionCanary('dashboard', {
   requireApprovalBeforeShift: true,
   verification: {
     directory: 'pipeline-web',
-    command: 'node --experimental-strip-types scripts/probe.ts',
+    command: 'node scripts/probe.ts',
   },
 });

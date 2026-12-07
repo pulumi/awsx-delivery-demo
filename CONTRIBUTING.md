@@ -36,10 +36,13 @@ the component and Lambda tests, builds the Lambda, checks source-plugin schema
 inference, and validates the Git hook configuration.
 
 To format the application infrastructure, run `mise run format`. To format the
-pipeline or component package, run the corresponding command:
+other projects, run the corresponding command:
 
 ```sh
+npm --prefix identity run format
 npm --prefix pipeline run format
+npm --prefix infra-web run format
+npm --prefix pipeline-web run format
 npm --prefix components/awsx-delivery run format
 ```
 
@@ -54,6 +57,7 @@ After changing a component's public inputs or outputs, regenerate the consumer S
 ```sh
 pulumi package add ../components/awsx-delivery --cwd infra
 pulumi package add ../components/awsx-delivery --cwd pipeline
+pulumi package add ../components/awsx-delivery --cwd infra-web
 pulumi package add ../components/awsx-delivery --cwd pipeline-web
 mise run validate
 ```
@@ -66,7 +70,9 @@ Do not commit generated SDKs, installed dependencies, or Lambda build output.
 Edit `shared/deployment.ts` for repository, Region, stack, and ESC environment
 settings. Keep project names consistent with each project's `Pulumi.yaml`.
 Edit `shared/checkpoint.ts` for checkpoint and test-route settings shared by the
-application and pipeline. Update both consumers together when those settings change.
+application and pipeline. Edit `shared/web.ts` for Lambda Web Function stack,
+repository, branch, and ESC environment settings. Update consumers together when
+shared settings change.
 
 Deploy the identity stack before the application stack. The application reads the
 identity stack's outputs and attaches an inline policy to the hook's execution role.
@@ -75,10 +81,12 @@ The application update identity needs permission for both operations.
 ## Register the Delivery pipeline
 
 With a Pulumi CLI that supports Delivery, run
-`pulumi delivery register --cwd pipeline --stack dev` from a clean checkout of a
-commit pushed to the tracked branch. Delivery reads the pipeline program location
-from `delivery:source` in the pipeline stack config. Registration writes this setting
-if it is missing. Commit the updated stack config after registration.
+`pulumi delivery register --cwd pipeline --stack dev` (for the ECS demo) or
+`pulumi delivery register --cwd pipeline-web --stack dev` (for the Lambda Web
+Function demo) from a clean checkout of a commit pushed to the tracked branch.
+Delivery reads the pipeline program location from `delivery:source` in the
+pipeline stack config. Registration writes this setting if it is missing. Commit
+the updated stack config after registration.
 
 ## Run the integration test against a deployment
 

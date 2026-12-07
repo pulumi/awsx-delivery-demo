@@ -19,7 +19,7 @@
     "prepare": "npm --prefix functions/pulumi-api-hook ci --ignore-scripts && npm run build:function"
   },
   "dependencies": {
-    "@pulumi/aws": "7.48.0",
+    "@pulumi/aws": "7.55.0",
     "@pulumi/delivery": "0.3.0",
     "@pulumi/pulumi": "3.275.0"
   },
@@ -34,7 +34,7 @@
     "eslint-plugin-jsdoc": "^64.3.4",
     "jest": "^30.5.1",
     "oxfmt": "^0.75.0",
-    "oxlint": "^1.81.0",
+    "oxlint": "^1.90.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "engines": {
