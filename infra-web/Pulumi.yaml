@@ -1,0 +1,8 @@
+name: awsx-delivery-demo-infra-web
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+    tsconfig: tsconfig.pulumi.json
+packages:
+  awsx-delivery: ../components/awsx-delivery

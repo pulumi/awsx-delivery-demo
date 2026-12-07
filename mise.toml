@@ -18,6 +18,14 @@ dir = "infra"
 auto = true
 run = "npm ci"
 
+# Both web projects install the same source component. Run them serially so its
+# npm prepare scripts do not modify the same node_modules concurrently.
+[deps.web]
+auto = true
+sources = ["infra-web/Pulumi.yaml", "infra-web/tsconfig.json", "infra-web/tsconfig.pulumi.json", "infra-web/package.json", "infra-web/package-lock.json", "pipeline-web/Pulumi.yaml", "pipeline-web/package.json", "pipeline-web/package-lock.json", "components/awsx-delivery/index.ts", "components/awsx-delivery/src/webFunctionCanary.ts", "components/awsx-delivery/src/webFunctionCanaryRouting.ts"]
+outputs = ["infra-web/node_modules", "infra-web/sdks/pulumi-awsx-delivery", "pipeline-web/node_modules", "pipeline-web/sdks/pulumi-awsx-delivery"]
+run = "pulumi install --cwd infra-web --non-interactive && pulumi install --cwd pipeline-web --non-interactive"
+
 [tasks.format]
 description = "Format infrastructure files"
 dir = "infra"
@@ -77,9 +85,19 @@ description = "Check experimental Delivery components and Lambda"
 dir = "components/awsx-delivery"
 run = "npm run check"
 
+[tasks."infra-web:check"]
+description = "Check Lambda Web Function infrastructure"
+dir = "infra-web"
+run = "npm run check"
+
+[tasks."pipeline-web:check"]
+description = "Check the Lambda Web Function Delivery pipeline"
+dir = "pipeline-web"
+run = "npm run check"
+
 [tasks.validate]
 description = "Run all repository checks"
-depends = ["format:check", "lint", "typecheck", "pipeline:format:check", "pipeline:lint", "pipeline:typecheck", "identity:format:check", "identity:lint", "identity:typecheck", "components:check", "check:hooks"]
+depends = ["format:check", "lint", "typecheck", "pipeline:format:check", "pipeline:lint", "pipeline:typecheck", "identity:format:check", "identity:lint", "identity:typecheck", "components:check", "check:hooks", "infra-web:check", "pipeline-web:check"]
 
 [tasks."hooks:install"]
 description = "Install repository Git hooks through mise"
