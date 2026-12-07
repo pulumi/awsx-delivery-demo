@@ -83,8 +83,8 @@ new WebFunctionCanary('dashboard', {
 In the application stack, wire the function's revision into both endpoints:
 
 ```ts
+import * as awsx from '@pulumi/awsx';
 import { WebFunctionCanaryRouting } from '@pulumi/awsx-delivery';
-import { WebFunctionAuthType, WebFunctionEndpoint } from '@pulumi/awsx-next';
 
 const routing = new WebFunctionCanaryRouting('routing', {
   candidateRevisionId: app.revisionId,
@@ -92,13 +92,13 @@ const routing = new WebFunctionCanaryRouting('routing', {
 // This public demo delegates authentication to the application.
 const endpoint = {
   functionName: app.functionName,
-  authType: WebFunctionAuthType.APPLICATION_MANAGED,
+  authType: awsx.lambda.WebFunctionAuthType.APPLICATION_MANAGED,
 };
-const test = new WebFunctionEndpoint('test', {
+const test = new awsx.lambda.WebFunctionEndpoint('test', {
   ...endpoint,
   revisions: [{ revisionId: routing.candidateRevisionId }],
 });
-const production = new WebFunctionEndpoint('production', {
+const production = new awsx.lambda.WebFunctionEndpoint('production', {
   ...endpoint,
   revisions: routing.productionRevisions,
 });
@@ -106,8 +106,8 @@ const production = new WebFunctionEndpoint('production', {
 export const candidateRevisionId = routing.candidateRevisionId;
 export const functionArn = app.functionArn;
 export const productionEndpointArn = production.endpointArn;
-export const productionUrl = production.url;
-export const testUrl = test.url;
+export const productionUrl = pulumi.interpolate`https://${production.domainName}`;
+export const testUrl = pulumi.interpolate`https://${test.domainName}`;
 ```
 
 The verification command receives `CANARY_CANDIDATE_URL` and `CANARY_PRODUCTION_URL`. Exit nonzero to reject the candidate.

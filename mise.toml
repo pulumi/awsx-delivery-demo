@@ -23,7 +23,7 @@ run = "npm ci"
 [deps.web]
 auto = true
 sources = ["infra-web/Pulumi.yaml", "infra-web/tsconfig.json", "infra-web/tsconfig.pulumi.json", "infra-web/package.json", "infra-web/package-lock.json", "pipeline-web/Pulumi.yaml", "pipeline-web/package.json", "pipeline-web/package-lock.json", "components/awsx-delivery/index.ts", "components/awsx-delivery/src/webFunctionCanary.ts", "components/awsx-delivery/src/webFunctionCanaryRouting.ts"]
-outputs = ["infra-web/node_modules", "infra-web/sdks/pulumi-awsx-next", "infra-web/sdks/pulumi-awsx-delivery", "pipeline-web/node_modules", "pipeline-web/sdks/pulumi-awsx-delivery"]
+outputs = ["infra-web/node_modules", "infra-web/sdks/pulumi-awsx-delivery", "pipeline-web/node_modules", "pipeline-web/sdks/pulumi-awsx-delivery"]
 run = "pulumi install --cwd infra-web --non-interactive && pulumi install --cwd pipeline-web --non-interactive"
 
 [tasks.format]

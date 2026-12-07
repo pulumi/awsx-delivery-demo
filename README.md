@@ -6,7 +6,7 @@ ECS lifecycle hook holds the deployment, then verifies that the deployment compl
 
 Blog walkthrough: **link pending publication**.
 
-The ECS service and task definition use the published AWSX v3.14.0 package.
+The ECS service, task definition, and Lambda Web Function use the published AWSX v3.15.0 package.
 The experimental Delivery hook and checkpoint are local components and are not
 part of the AWSX library. The demo creates billable AWS resources.
 Its load balancer is public. The test header selects a route, not an authenticated
